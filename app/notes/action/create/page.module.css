@@ -1,0 +1,33 @@
+.main {
+  padding: 40px 16px 64px;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 860px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0;
+  padding: 32px 32px 0;
+  color: #1f2933;
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 24px 12px 48px;
+  }
+
+  .title {
+    font-size: 26px;
+    padding: 24px 24px 0;
+  }
+}
