@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import NoteForm from '@/components/NoteForm/NoteForm';
+import SidebarNotes from '@/app/notes/filter/@sidebar/SidebarNotes';
+import layoutCss from '@/app/notes/filter/layout.module.css';
+import BackButton from './BackButton.client';
 import css from './page.module.css';
 
 const pageUrl = 'https://notehub-app.vercel.app/notes/action/create';
@@ -27,12 +30,22 @@ export const metadata: Metadata = {
 
 const CreateNotePage = () => {
   return (
-    <main className={css.main}>
-      <div className={css.container}>
-        <h1 className={css.title}>Create note</h1>
-        <NoteForm />
+    <div className={layoutCss.container}>
+      <aside className={layoutCss.sidebar}>
+        <SidebarNotes />
+      </aside>
+      <div className={layoutCss.notesWrapper}>
+        <main className={css.main}>
+          <div className={css.container}>
+            <div className={css.header}>
+              <BackButton />
+              <h1 className={css.title}>Create note</h1>
+            </div>
+            <NoteForm />
+          </div>
+        </main>
       </div>
-    </main>
+    </div>
   );
 };
 
